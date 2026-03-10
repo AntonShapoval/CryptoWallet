@@ -7,7 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CE28822D2F5C610800BD1047 /* SwiftMnemonic in Frameworks */ = {isa = PBXBuildFile; productRef = CE28822C2F5C610800BD1047 /* SwiftMnemonic */; };
+		CE4B94A72F5F195E0098DD30 /* web3swift in Frameworks */ = {isa = PBXBuildFile; productRef = CE4B94A62F5F195E0098DD30 /* web3swift */; };
+		CE4B94AA2F5F328B0098DD30 /* Base58Swift in Frameworks */ = {isa = PBXBuildFile; productRef = CE4B94A92F5F328B0098DD30 /* Base58Swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,7 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CE28822D2F5C610800BD1047 /* SwiftMnemonic in Frameworks */,
+				CE4B94AA2F5F328B0098DD30 /* Base58Swift in Frameworks */,
+				CE4B94A72F5F195E0098DD30 /* web3swift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -70,7 +72,8 @@
 			);
 			name = Wallet;
 			packageProductDependencies = (
-				CE28822C2F5C610800BD1047 /* SwiftMnemonic */,
+				CE4B94A62F5F195E0098DD30 /* web3swift */,
+				CE4B94A92F5F328B0098DD30 /* Base58Swift */,
 			);
 			productName = Wallet;
 			productReference = CE28821D2F5C581900BD1047 /* Wallet.app */;
@@ -101,7 +104,8 @@
 			mainGroup = CE2882142F5C581900BD1047;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				CE28822B2F5C610800BD1047 /* XCRemoteSwiftPackageReference "swift-mnemonic" */,
+				CE4B94A52F5F195D0098DD30 /* XCRemoteSwiftPackageReference "web3swift" */,
+				CE4B94A82F5F328B0098DD30 /* XCRemoteSwiftPackageReference "Base58Swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CE28821E2F5C581900BD1047 /* Products */;
@@ -345,21 +349,34 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		CE28822B2F5C610800BD1047 /* XCRemoteSwiftPackageReference "swift-mnemonic" */ = {
+		CE4B94A52F5F195D0098DD30 /* XCRemoteSwiftPackageReference "web3swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Kingpin-Apps/swift-mnemonic.git";
+			repositoryURL = "https://github.com/web3swift-team/web3swift.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.2.1;
+				minimumVersion = 3.3.2;
+			};
+		};
+		CE4B94A82F5F328B0098DD30 /* XCRemoteSwiftPackageReference "Base58Swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/heckj/Base58Swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.1.15;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		CE28822C2F5C610800BD1047 /* SwiftMnemonic */ = {
+		CE4B94A62F5F195E0098DD30 /* web3swift */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = CE28822B2F5C610800BD1047 /* XCRemoteSwiftPackageReference "swift-mnemonic" */;
-			productName = SwiftMnemonic;
+			package = CE4B94A52F5F195D0098DD30 /* XCRemoteSwiftPackageReference "web3swift" */;
+			productName = web3swift;
+		};
+		CE4B94A92F5F328B0098DD30 /* Base58Swift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CE4B94A82F5F328B0098DD30 /* XCRemoteSwiftPackageReference "Base58Swift" */;
+			productName = Base58Swift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
