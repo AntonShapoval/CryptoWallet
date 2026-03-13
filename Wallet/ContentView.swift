@@ -2,27 +2,68 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var service = WalletCredentialsService()
+    @State private var isBalancePresented = false
     
     var body: some View {
-        ScrollView { // Added scroll for smaller screens
-            VStack(spacing: 25) {
-                headerView
-                
-                // 1. Mnemonic Section
-                mnemonicDisplay
-                
-                // 2. NEW: Public Address Section
-                if let address = service.ethAddress {
-                    addressDisplay(address: address)
+        NavigationStack { // Добавлен NavigationStack для работы тулбара
+            ScrollView {
+                VStack(spacing: 25) {
+                    headerView
+                    
+                    mnemonicDisplay
+                    
+                    VStack(spacing: 15) {
+                        if let address = service.ethAddress {
+                            addressDisplay(address: address)
+                        }
+                        if let tAddress = service.tronAddress {
+                            tronAddressDisplay(address: tAddress)
+                        }
+                    }
+                    
+                    // NEW: Secondary action button for balance
+                    if service.ethAddress != nil {
+                        viewBalanceButton
+                    }
+                    
+                    generateButton
+                    warningFooter
                 }
-                if let tAddress = service.tronAddress {
-                    tronAddressDisplay(address: tAddress)
-                }
-                
-                generateButton
-                warningFooter
+                .padding()
             }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    if service.ethAddress != nil {
+                        Button {
+                            isBalancePresented = true
+                        } label: {
+                            Image(systemName: "wallet.pass.fill")
+                                .foregroundStyle(.blue)
+                        }
+                    }
+                }
+            }
+            .sheet(isPresented: $isBalancePresented) {
+                BalanceView()
+                    .environment(service)
+            }
+        }
+    }
+    
+    // MARK: - New UI Components
+    
+    private var viewBalanceButton: some View {
+        Button(action: { isBalancePresented = true }) {
+            HStack {
+                Image(systemName: "chart.line.uptrend.xyaxis")
+                Text("View Live Balance")
+            }
+            .font(.subheadline.bold())
+            .foregroundStyle(.blue)
+            .frame(maxWidth: .infinity)
             .padding()
+            .background(RoundedRectangle(cornerRadius: 12).stroke(.blue, lineWidth: 1))
         }
     }
     
